@@ -14,8 +14,10 @@ LINE = (
     "Grandpa will ask why their shoes need a subscription to walk."
 )
 
-assert 1 <= len(LINE) <= 180, f"line is {len(LINE)} characters, outside 1-180"
-assert "\n" not in LINE, "prediction must be a single line"
+if not 1 <= len(LINE) <= 180:
+    raise ValueError(f"line is {len(LINE)} characters, outside 1-180")
+if "\n" in LINE:
+    raise ValueError("prediction must be a single line")
 
 
 def main() -> None:
